@@ -1,7 +1,8 @@
 # Crossroads — All Episodes player
 
-One page with every Crossroads episode, split into Season 1 and Season 2
-sections, with a **Play All Episodes** button (plays 1 → 23 straight through)
+One page with every Crossroads episode, split into Season 1, Season 2
+and Season 3 sections (Season 3 starts at Episode 63, Hanna 2026-11-28;
+Season 2 ended at Episode 62), with a **Play All Episodes** button
 plus per-season Play buttons.
 
 Live at: https://crossroadsadventist.github.io/crossroads/
@@ -34,8 +35,10 @@ Christmas episodes in order. Rebuilt by
 ## Adding a future episode
 
 1. Finish the episode in its season player first (master + push there).
+   Season 3 audio lives in the Season 2 repo (absolute URLs) — new Season 3
+   episodes are added to the Season 3 player, not the Season 2 player.
 2. Re-run `python3 build_combined.py` in this folder — it re-reads the
-   EPISODES arrays from the Season 1 and Season 2 player `index.html` files
+   EPISODES arrays from the Season 1, Season 2 and Season 3 player `index.html` files
    and rebuilds this page's `index.html` (it also corrects Episode 16's
    duration to 26:07, the v2 master length — the Season 1 page still lists
    24:55). It also re-reads the chunk list from the

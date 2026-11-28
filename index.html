@@ -94,6 +94,7 @@
     <button class="btn btn-ghost" id="chunkBtn">&#8734; Keep playing with screen off</button>
     <button class="btn btn-ghost" id="playS1Btn">&#9654; Play Season 1</button>
     <button class="btn btn-ghost" id="playS2Btn">&#9654; Play Season 2</button>
+    <button class="btn btn-ghost" id="playS3Btn">&#9654; Play Season 3</button>
     <button class="btn btn-ghost" id="playXmasBtn">&#9654; Play Christmas Special</button>
   </div>
 
@@ -122,8 +123,10 @@
 
   <h2 class="season-head"><button type="button" class="season-toggle" data-list="episodeListS1" aria-expanded="false">Season 1 <span class="chev">&#9656;</span></button></h2>
   <ol class="ep collapsed" id="episodeListS1"></ol>
-  <h2 class="season-head"><button type="button" class="season-toggle" data-list="episodeListS2" aria-expanded="true">Season 2 <span class="chev">&#9662;</span></button></h2>
-  <ol class="ep" id="episodeListS2"></ol>
+  <h2 class="season-head"><button type="button" class="season-toggle" data-list="episodeListS2" aria-expanded="false">Season 2 <span class="chev">&#9656;</span></button></h2>
+  <ol class="ep collapsed" id="episodeListS2"></ol>
+  <h2 class="season-head"><button type="button" class="season-toggle" data-list="episodeListS3" aria-expanded="true">Season 3 <span class="chev">&#9662;</span></button></h2>
+  <ol class="ep" id="episodeListS3"></ol>
   <h2 class="season-head"><button type="button" class="season-toggle" data-list="episodeListXmas" aria-expanded="false">A Crossroads Christmas Special: Home for Christmas <span class="chev">&#9656;</span></button></h2>
   <ol class="ep collapsed" id="episodeListXmas"></ol>
 
@@ -156,6 +159,7 @@
     <p class="links">
       <a href="https://crossroadsadventist.github.io/crossroads-season-1/">Season 1 player</a>
       <a href="https://crossroadsadventist.github.io/crossroads-season-2/">Season 2 player</a>
+      <a href="https://crossroadsadventist.github.io/crossroads-season-3/">Season 3 player</a>
       <a href="https://crossroadsadventist.github.io/crossroads-christmas/">Christmas Special player</a>
     </p>
     <p>Crossroads Studios &middot; All Episodes</p>
@@ -573,7 +577,8 @@ var AUTO_UPDATE_MS = 5 * 60 * 1000;
 function listTargetFor(ep){
   var s1 = document.getElementById('episodeListS1');
   var s2 = document.getElementById('episodeListS2');
-  if(s1 && s2) return (ep.n <= 21 ? s1 : s2);
+  var s3 = document.getElementById('episodeListS3');
+  if(s1 && s2) return (ep.n <= 21 ? s1 : (s3 && ep.n >= 63 ? s3 : s2));
   return document.getElementById('episodeList');
 }
 
@@ -1055,6 +1060,12 @@ document.getElementById('playS2Btn').addEventListener('click', function(){
   playEpisodeContinuous(21);
   document.querySelector('.card').scrollIntoView({behavior:'smooth', block:'start'});
 });
+document.getElementById('playS3Btn').addEventListener('click', function(){
+  setShuffle(false);
+  continuousEl.checked = true;
+  playEpisodeContinuous(62);
+  document.querySelector('.card').scrollIntoView({behavior:'smooth', block:'start'});
+});
 document.getElementById('playXmasBtn').addEventListener('click', function(){
   setShuffle(false);
   continuousEl.checked = true;
@@ -1114,6 +1125,8 @@ restorePosition();
   if(s1) s1.addEventListener('click', function(){ setSeason('episodeListS1', true); });
   var s2 = document.getElementById('playS2Btn');
   if(s2) s2.addEventListener('click', function(){ setSeason('episodeListS2', true); });
+  var s3 = document.getElementById('playS3Btn');
+  if(s3) s3.addEventListener('click', function(){ setSeason('episodeListS3', true); });
   var xm = document.getElementById('playXmasBtn');
   if(xm) xm.addEventListener('click', function(){ setSeason('episodeListXmas', true); });
 })();
