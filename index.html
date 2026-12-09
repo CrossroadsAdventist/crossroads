@@ -412,6 +412,13 @@ function makeShuffleQueue(first){
    then reshuffles — so screen-off playback is randomised too. */
 function makeChunkShuffleQueue(first){
   var idxs = CHUNKS.map(function(_, i){ return i; });
+  /* Christmas episodes join the shuffle pool (Hanna 2026-12-08):
+     entries 10000 + christmas index, routed by loadChunk to
+     playChristmas(). Only the shuffle queue carries them -- Play All
+     and ordered chunk playback are untouched. */
+  if(typeof CHRISTMAS !== 'undefined'){
+    for(var x = 0; x < CHRISTMAS.length; x++) idxs.push(10000 + x);
+  }
   shuffleArray(idxs);
   if(typeof first === 'number' && first >= 0){
     var k = idxs.indexOf(first);
@@ -690,6 +697,11 @@ function clearPreload(){
 function preloadNext(){
   if(chunkMode){
     var ni = nextChunkIdx();
+    if(typeof CHRISTMAS !== 'undefined' && ni >= 10000 &&
+       ni < 10000 + CHRISTMAS.length){
+      preloadUrl(CHRISTMAS[ni - 10000].file);
+      return;
+    }
     var nx = (ni >= 0 && ni < CHUNKS.length) ? CHUNKS[ni] : null;
     if(nx) preloadUrl(CHUNK_BASE + nx.file);
     return;
@@ -756,6 +768,23 @@ function updateChunkEpisode(t){
   refreshSeekDisplay();
 }
 function loadChunk(ci, startAt, autoplay){
+  /* Christmas shuffle entries (10000 + christmas index, Hanna
+     2026-12-08): not real chunks — play the Christmas episode's own
+     file, keeping the shuffle position on this queue entry so the
+     shuffled queue carries on when it ends. Ordered chunk playback
+     (Play All) never produces these entries: they only exist in the
+     shuffle queue built by makeChunkShuffleQueue. */
+  if(typeof CHRISTMAS !== 'undefined' && ci >= 10000 &&
+     ci < 10000 + CHRISTMAS.length){
+    if(shuffleOn){
+      if(!shuffleChunks.length || shuffleChunks.indexOf(ci) < 0){
+        shuffleChunks = makeChunkShuffleQueue(ci);
+      }
+      shuffleChunkPos = shuffleChunks.indexOf(ci);
+    }
+    playChristmas(ci - 10000, autoplay);
+    return;
+  }
   if(ci < 0 || ci >= CHUNKS.length) return;
   if(typeof christmasCurrent !== 'undefined') christmasCurrent = -1;
   loadSeq++;
@@ -987,6 +1016,12 @@ audio.addEventListener('timeupdate', function(){
 audio.addEventListener('ended', function(){
   savePosition(0);
   if(typeof christmasCurrent !== 'undefined' && christmasCurrent >= 0){
+    if(shuffleOn){
+      /* Christmas episodes join the shuffle pool: carry on through the
+         shuffled chunk queue (main chunks and Christmas episodes). */
+      var ni = nextChunkIdx();
+      if(ni >= 0){ loadChunk(ni, 0, true); return; }
+    }
     if(continuousEl.checked && christmasCurrent + 1 < CHRISTMAS.length){
       playChristmas(christmasCurrent + 1, true);
     }else{
@@ -1041,6 +1076,10 @@ document.getElementById('prevBtn').addEventListener('click', function(){
   if(chunkMode){ prevChunkEpisode(); return; }
   if(typeof christmasCurrent !== 'undefined' && christmasCurrent >= 0){
     if(audio.currentTime > 5){ audio.currentTime = 0; return; }
+    if(shuffleOn){
+      var pi = prevChunkIdx();
+      if(pi >= 0){ loadChunk(pi, 0, true); return; }
+    }
     if(christmasCurrent > 0){ playChristmas(christmasCurrent - 1, true); return; }
     audio.currentTime = 0; return;
   }
@@ -1051,6 +1090,10 @@ document.getElementById('prevBtn').addEventListener('click', function(){
 document.getElementById('nextBtn').addEventListener('click', function(){
   if(chunkMode){ nextChunkEpisode(); return; }
   if(typeof christmasCurrent !== 'undefined' && christmasCurrent >= 0){
+    if(shuffleOn){
+      var ni = nextChunkIdx();
+      if(ni >= 0){ loadChunk(ni, 0, true); return; }
+    }
     if(christmasCurrent + 1 < CHRISTMAS.length) playChristmas(christmasCurrent + 1, true);
     return;
   }
@@ -1098,6 +1141,10 @@ if('mediaSession' in navigator){
       if(chunkMode){ prevChunkEpisode(); return; }
       if(typeof christmasCurrent !== 'undefined' && christmasCurrent >= 0){
         if(audio.currentTime > 5){ audio.currentTime = 0; return; }
+        if(shuffleOn){
+          var pi = prevChunkIdx();
+          if(pi >= 0){ loadChunk(pi, 0, true); return; }
+        }
         if(christmasCurrent > 0) playChristmas(christmasCurrent - 1, true);
         return;
       }
@@ -1107,6 +1154,10 @@ if('mediaSession' in navigator){
     navigator.mediaSession.setActionHandler('nexttrack', function(){
       if(chunkMode){ nextChunkEpisode(); return; }
       if(typeof christmasCurrent !== 'undefined' && christmasCurrent >= 0){
+        if(shuffleOn){
+          var ni = nextChunkIdx();
+          if(ni >= 0){ loadChunk(ni, 0, true); return; }
+        }
         if(christmasCurrent + 1 < CHRISTMAS.length) playChristmas(christmasCurrent + 1, true);
         return;
       }
@@ -1149,10 +1200,14 @@ restorePosition();
 <script>
 /* ---- A Crossroads Christmas Special (combined player only) ----
    The 5 Christmas episodes live in their own CHRISTMAS array and list.
-   They are NOT in EPISODES, so Play All, Shuffle, chunks and the
+   They are NOT in EPISODES, so Play All, ordered chunk playback and the
    auto-update poller never touch them. Tapping one plays it directly;
    when it ends, the next Christmas episode follows (if continuous
-   play is on). */
+   play is on). Shuffle DOES include them (Hanna 2026-12-08): the
+   chunk-shuffle queue carries them as entries 10000 + index, loadChunk
+   routes those entries here, and while shuffle is on the end of a
+   Christmas episode advances the shuffled queue instead of playing
+   the next Christmas episode in order. */
 var christmasCurrent = -1;
 function playChristmas(i, autoplay){
   var ep = CHRISTMAS[i];
@@ -1161,6 +1216,17 @@ function playChristmas(i, autoplay){
   exitChunkMode();
   current = -1;
   christmasCurrent = i;
+  /* If shuffle is on, sync the shuffle position to this Christmas
+     episode's queue entry (10000 + i) so next/prev/end advance the
+     shuffled queue from here, and preload whatever comes next. */
+  if(shuffleOn && shuffleChunks.indexOf(10000 + i) >= 0){
+    shuffleChunkPos = shuffleChunks.indexOf(10000 + i);
+    var nx = shuffleChunks[shuffleChunkPos + 1];
+    if(typeof nx === 'number'){
+      if(nx >= 10000 && CHRISTMAS[nx - 10000]) preloadUrl(CHRISTMAS[nx - 10000].file);
+      else if(CHUNKS[nx]) preloadUrl(CHUNK_BASE + CHUNKS[nx].file);
+    }
+  }
   audio.src = ep.file;
   audio.load();
   nowTitle.textContent = 'Christmas Episode ' + ep.n + ' \u2014 ' + ep.title;
