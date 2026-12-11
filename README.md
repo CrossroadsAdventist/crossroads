@@ -32,6 +32,16 @@ episode follows when it ends (if continuous play is on). The
 Christmas episodes in order. Rebuilt by
 `build_combined.py` from `christmas/player-deploy/episodes.json`.
 
+The page also has a separate **We're All In — Teen Sitcom** section
+(added 2026-12-10, Hanna's call) after the Christmas section, with a
+**Play We're All In** button that plays the sitcom episodes back-to-back.
+They live in their own `WEREALLIN` array (audio by absolute URL from
+https://crossroadsadventist.github.io/were-all-in/) — NOT in `EPISODES`,
+so Play All and ordered chunks stay Crossroads-only; Shuffle DOES include
+them (queue entries 20000 + index). Episode list source:
+`were-all-in-episodes.json` in this folder — add future We're All In
+episodes there and re-run `build_combined.py`.
+
 ## Adding a future episode
 
 1. Finish the episode in its season player first (master + push there).

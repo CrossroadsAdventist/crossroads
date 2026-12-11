@@ -85,7 +85,7 @@
     <img class="cover" src="cover.jpg" alt="Crossroads — a wooden signpost at a crossroads at golden dusk">
     <h1>Crossroads</h1>
     <p class="tag">Christian Stories for Teens and Young Adults</p>
-    <p class="meta">Hosted by Ellie Grant &amp; Marcus Lee &middot; All episodes &middot; 78 episodes &middot; about 31 hours 45 minutes</p>
+    <p class="meta">Hosted by Ellie Grant &amp; Marcus Lee &middot; All episodes &middot; 78 episodes &middot; about 30 hours 54 minutes</p>
   </header>
 
   <div class="row">
@@ -96,6 +96,7 @@
     <button class="btn btn-ghost" id="playS2Btn">&#9654; Play Season 2</button>
     <button class="btn btn-ghost" id="playS3Btn">&#9654; Play Season 3</button>
     <button class="btn btn-ghost" id="playXmasBtn">&#9654; Play Christmas Special</button>
+    <button class="btn btn-ghost" id="playWaiBtn">&#9654; Play We're All In</button>
   </div>
 
   <section class="card" aria-label="Now playing">
@@ -129,6 +130,8 @@
   <ol class="ep" id="episodeListS3"></ol>
   <h2 class="season-head"><button type="button" class="season-toggle" data-list="episodeListXmas" aria-expanded="false">A Crossroads Christmas Special: Home for Christmas <span class="chev">&#9656;</span></button></h2>
   <ol class="ep collapsed" id="episodeListXmas"></ol>
+  <h2 class="season-head"><button type="button" class="season-toggle" data-list="episodeListWai" aria-expanded="false">We're All In &mdash; Teen Sitcom <span class="chev">&#9656;</span></button></h2>
+  <ol class="ep collapsed" id="episodeListWai"></ol>
 
   <section class="card">
     <p class="note" style="margin-top:0">
@@ -161,6 +164,7 @@
       <a href="https://crossroadsadventist.github.io/crossroads-season-2/">Season 2 player</a>
       <a href="https://crossroadsadventist.github.io/crossroads-season-3/">Season 3 player</a>
       <a href="https://crossroadsadventist.github.io/crossroads-christmas/">Christmas Special player</a>
+      <a href="https://crossroadsadventist.github.io/were-all-in/">We're All In player</a>
     </p>
     <p>Crossroads Studios &middot; All Episodes</p>
   </footer>
@@ -309,22 +313,22 @@ var EPISODES = [
    desc:"Twin brothers Noah and Nate Thompson, both 16, cannot stop fighting — over the last pancake, the game controller, the basketball court. Their little sister Lily, 3, feels it in her tummy when they fight, and baby Mia cries. When Mom and Dad get tired of the shouting, they call a family meeting and set the twins a kindness challenge: do one kind thing for each other every day, and stop keeping score. A story about sibling rivalry, kindness, accountability and forgiveness — and the brother who is born for a time of adversity. (Proverbs 17:17)"},
   {n:70, title:"Always Second", dur:"20:18", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-70-always-second.mp3",
    desc:"Selah Osei, 16, has spent her whole life feeling second to her younger brother Josiah, the golden child everyone praises. At a family reunion, years of feeling invisible finally boil over in front of the whole family. As Selah faces the hurt underneath her jealousy, she starts to see that being the favourite comes with its own pressure. It is a story about envy, feeling overlooked, and learning to celebrate someone else without losing yourself."},
-  {n:71, title:"One Night in Charge", dur:"50:39", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-71-one-night-in-charge.mp3",
+  {n:71, title:"One Night in Charge", dur:"20:10", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-71-one-night-in-charge.mp3",
    desc:"Seventeen-year-old Brianna Cole is left in charge of her little brother Milo and little sister Lily for one evening while their parents go out. When a kitchen accident leaves Milo hurt, Brianna has to keep Lily safe, call her parents, and face the choices she made. A story about responsibility, honesty, and a family learning to carry hard things together. Ellie and Marcus close with Galatians 6:2–5 and Proverbs 28:13."},
   {n:72, title:"The Potluck Promise", dur:"22:45", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-72-the-potluck-promise.mp3",
    desc:"Maya, 16, has promised to bring her grandmother Rosa’s famous lemon drizzle cake to the church potluck. But on the morning of the event the cake goes badly wrong, and Maya has to decide whether to cover up the mistake or tell the truth. A story about honesty, asking for help, and discovering what keeping a promise really means."},
   {n:73, title:"The Only Believer at Home", dur:"17:09", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-73-the-only-believer-at-home.mp3",
    desc:"Gideon Kingsley, 16, is the only Adventist in his family. At home he prays before meals while everyone else just eats, and every Sabbath he goes to church alone. When his dad teases his faith at the dinner table and his little sister starts copying the teasing, Gideon has to decide whether to keep hiding what he believes or live it openly, kindly, and without apology. It is a story about standing alone, gentle answers, and the quiet difference a lived faith can make at home. Ellie and Marcus reflect on 1 Peter, Daniel, and Joshua — and what it means to be ready with a gentle answer."},
-  {n:74, title:"The Anniversary Letter", dur:"40:32", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-74-the-anniversary-letter.mp3",
+  {n:74, title:"The Anniversary Letter", dur:"20:05", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-74-the-anniversary-letter.mp3",
    desc:"Carys, 16, is helping plan her grandparents’ 50th wedding anniversary party when she finds an old unsent letter in a box of photographs — a letter showing her grandparents once nearly gave up on each other. As the family gathers to celebrate fifty years together, Carys has to decide what to do with what she found, and what love really looks like when it lasts."},
   {n:75, title:"The Surprise She Almost Spoiled", dur:"43:54", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-75-the-surprise-she-almost-spoiled.mp3",
    desc:"Sixteen-year-old Calla Whitcomb is planning a surprise fiftieth birthday party for her dad — but keeping the secret is harder than planning the party. Between a slip about cupboard organisation and a best friend who nearly posts the photos online, Calla comes close to giving it all away more than once. She has to learn that real thoughtfulness means putting someone else's joy ahead of getting the credit."},
-  {n:76, title:"The Price of Fitting In", dur:"21:56", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-76-the-price-of-fitting-in.mp3",
+  {n:76, title:"The Price of Fitting In", dur:"21:55", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-76-the-price-of-fitting-in.mp3",
    desc:"Ezekiel Boateng, 16, wants the newest brand-name stuff — Nikes, Jordans, the labels everyone at school is wearing. When his friends tease him for not having them, the teasing gets under his skin, and he comes home angry and rude to the parents who cannot afford the shoes. A frank word from his little sister Tasha stops him in his tracks, and Zeke starts to see what his parents do give him — and what gratitude actually looks like. Ellie and Marcus reflect on honouring parents, contentment, and the freedom of wanting less."},
   {n:77, title:"Running on Empty", dur:"22:02", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-77-running-on-empty.mp3",
    desc:"Nina Reyes is the girl everyone counts on. She says yes to every favour, every committee, and every cover shift, until she is exhausted, her grades are slipping, and she starts resenting the very people she is trying to help. When her friend Rory asks her to lie for him, Nina has to decide whether being a good friend means saying yes to everything. With help from her best friend Sofia, her family, and her teacher, Nina learns that a thoughtful no can be kinder than an exhausted yes. Ellie and Marcus reflect on Galatians 1:10 and Proverbs 29:25, and on living to please God rather than everyone around you."},
   {n:78, title:"The Odd One Out", dur:"40:36", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-78-the-odd-one-out.mp3",
-   desc:"Amara dreads the annual family reunion at her aunt's house — she feels like the odd one out among her confident cousins and plans to hide with a book. When she bonds with her quiet cousin Silas, who feels exactly the same way, the two of them discover that belonging isn't about being like everyone else."}
+   desc:"Amara dreads the annual family reunion at her aunt's house — she feels like the odd one out among her confident cousins and plans to hide with a book. When she bonds with her quiet cousin Silas, who feels exactly the same way, the two of them discover that belonging isn't about being like everyone else."},
 ];
 var CHRISTMAS = [
   {n:1, title:"All I Want for Christmas", dur:"19:44", file:"https://crossroadsadventist.github.io/crossroads-christmas/episode-1-all-i-want-for-christmas.mp3",
@@ -337,6 +341,12 @@ var CHRISTMAS = [
    desc:"Five days to move Christmas Together into the church hall — and Tori's father comes home with news."},
   {n:5, title:"The Greatest Gift", dur:"20:13", file:"https://crossroadsadventist.github.io/crossroads-christmas/episode-5-the-greatest-gift.mp3",
    desc:"Christmas Eve at last — and Tori finally learns what the greatest gift is."},
+];
+var WEREALLIN = [
+  {n:1, title:"Pilot", dur:"24:10", file:"https://crossroadsadventist.github.io/were-all-in/episode-1-pilot.mp3",
+   desc:"First day of grade 11. Maya's colour-coded plan binder gets eaten by Pip's locker, transfer student Bianca has claimed the Stairwell bench, and the girls have to out-nice their way back. Nobody eats lunch alone."},
+  {n:2, title:"Homecoming Committee", dur:"25:47", file:"https://crossroadsadventist.github.io/were-all-in/episode-2-homecoming-committee.mp3",
+   desc:"Homecoming week! Maya and Bianca co-chair the dance, the theme vote ties, Pip and June get asked out as a joke, and the rule grows: nobody homecomings alone. Featuring Hanna as the ticket-table girl."},
 ];
 
 var CHUNK_BASE = 'https://crossroadsadventist.github.io/crossroads-continuous/';
@@ -374,10 +384,10 @@ var CHUNKS = [
    starts:[0.0, 1873.92, 3439.52, 4791.64, 6139.74], dur:7919.36},
   {file:"continuous-s2-part7.mp3", season:"s2", part:7, episodes:[49, 50, 51, 52, 53, 54],
    titles:["The Road Ahead", "The Open Door", "The Words Between Us", "Ready to Say Yes", "Slow to Anger", "A Seat at the Table"],
-   starts:[0.0, 1028.05, 1854.9, 3220.06, 4845.0, 5921.8], dur:7525.37},
+   starts:[0.0, 1028.05, 1854.9, 3220.06, 4811.65, 5888.45], dur:7492.02},
   {file:"continuous-s2-part8.mp3", season:"s2", part:8, episodes:[55, 56, 57, 58, 59],
    titles:["Still My Grandma", "Clocked In", "Miles Apart, Still Friends", "The Echo We Leave", "The Song Behind the Door"],
-   starts:[0.0, 1082.91, 3028.39, 4144.92, 5789.68], dur:7201.3},
+   starts:[0.0, 1082.91, 3028.39, 4171.41, 5816.17], dur:7227.79},
   {file:"continuous-s2-part9.mp3", season:"s2", part:9, episodes:[60, 61, 62, 63],
    titles:["When Attention Isn't Love", "The Name on the Box", "Room for One More", "The Sister I Almost Lost"],
    starts:[0.0, 1162.37, 2857.03, 4204.86], dur:7259.3},
@@ -392,7 +402,7 @@ var CHUNKS = [
    starts:[0.0, 1028.8, 2233.51, 4867.96], dur:6183.38},
   {file:"continuous-s2-part13.mp3", season:"s2", part:13, episodes:[77, 78],
    titles:["Running on Empty", "The Odd One Out"],
-   starts:[0.0, 1322.59], dur:3759.13}
+   starts:[0.0, 1322.59], dur:3759.14},
 ];
 
 var audio = document.getElementById('player');
@@ -440,6 +450,12 @@ function makeChunkShuffleQueue(first){
      and ordered chunk playback are untouched. */
   if(typeof CHRISTMAS !== 'undefined'){
     for(var x = 0; x < CHRISTMAS.length; x++) idxs.push(10000 + x);
+  }
+  /* We're All In episodes join the shuffle pool too (Hanna
+     2026-12-10): entries 20000 + index, routed by loadChunk to
+     playWereAllIn(). Play All stays Crossroads-only. */
+  if(typeof WEREALLIN !== 'undefined'){
+    for(var w = 0; w < WEREALLIN.length; w++) idxs.push(20000 + w);
   }
   shuffleArray(idxs);
   if(typeof first === 'number' && first >= 0){
@@ -607,6 +623,12 @@ function markCurrent(){
       if(b) b.classList.toggle('current', i === christmasCurrent);
     });
   }
+  if(typeof WEREALLIN !== 'undefined' && typeof wereAllInCurrent !== 'undefined'){
+    WEREALLIN.forEach(function(_, i){
+      var b = document.getElementById('wai-btn-' + i);
+      if(b) b.classList.toggle('current', i === wereAllInCurrent);
+    });
+  }
 }
 
 /* ---- Auto-update: pick up newly published episodes without a refresh ----
@@ -719,6 +741,11 @@ function clearPreload(){
 function preloadNext(){
   if(chunkMode){
     var ni = nextChunkIdx();
+    if(typeof WEREALLIN !== 'undefined' && ni >= 20000 &&
+       ni < 20000 + WEREALLIN.length){
+      preloadUrl(WEREALLIN[ni - 20000].file);
+      return;
+    }
     if(typeof CHRISTMAS !== 'undefined' && ni >= 10000 &&
        ni < 10000 + CHRISTMAS.length){
       preloadUrl(CHRISTMAS[ni - 10000].file);
@@ -749,6 +776,7 @@ function playEpisodeContinuous(i){
   var ep = EPISODES[i];
   if(!ep) return;
   if(typeof christmasCurrent !== 'undefined') christmasCurrent = -1;
+  if(typeof wereAllInCurrent !== 'undefined') wereAllInCurrent = -1;
   var c = chunkForEpisode(ep.n);
   if(c){ loadChunk(c.ci, c.at, true); return; }
   loadEpisode(i, true);
@@ -796,6 +824,17 @@ function loadChunk(ci, startAt, autoplay){
      shuffled queue carries on when it ends. Ordered chunk playback
      (Play All) never produces these entries: they only exist in the
      shuffle queue built by makeChunkShuffleQueue. */
+  if(typeof WEREALLIN !== 'undefined' && ci >= 20000 &&
+     ci < 20000 + WEREALLIN.length){
+    if(shuffleOn){
+      if(!shuffleChunks.length || shuffleChunks.indexOf(ci) < 0){
+        shuffleChunks = makeChunkShuffleQueue(ci);
+      }
+      shuffleChunkPos = shuffleChunks.indexOf(ci);
+    }
+    playWereAllIn(ci - 20000, autoplay);
+    return;
+  }
   if(typeof CHRISTMAS !== 'undefined' && ci >= 10000 &&
      ci < 10000 + CHRISTMAS.length){
     if(shuffleOn){
@@ -809,6 +848,7 @@ function loadChunk(ci, startAt, autoplay){
   }
   if(ci < 0 || ci >= CHUNKS.length) return;
   if(typeof christmasCurrent !== 'undefined') christmasCurrent = -1;
+  if(typeof wereAllInCurrent !== 'undefined') wereAllInCurrent = -1;
   loadSeq++;
   chunkMode = true;
   chunkIdx = ci;
@@ -951,6 +991,7 @@ document.getElementById('chunkBtn').addEventListener('click', startChunkMode);
 function loadEpisode(i, autoplay){
   if(i < 0 || i >= EPISODES.length) return;
   if(typeof christmasCurrent !== 'undefined') christmasCurrent = -1;
+  if(typeof wereAllInCurrent !== 'undefined') wereAllInCurrent = -1;
   loadSeq++;
   exitChunkMode();
   current = i;
@@ -979,6 +1020,10 @@ function loadEpisode(i, autoplay){
 
 function togglePlay(){
   if(typeof christmasCurrent !== 'undefined' && christmasCurrent >= 0){
+    if(audio.paused){ audio.play(); } else { audio.pause(); }
+    return;
+  }
+  if(typeof wereAllInCurrent !== 'undefined' && wereAllInCurrent >= 0){
     if(audio.paused){ audio.play(); } else { audio.pause(); }
     return;
   }
@@ -1052,6 +1097,19 @@ audio.addEventListener('ended', function(){
     }
     return;
   }
+  if(typeof wereAllInCurrent !== 'undefined' && wereAllInCurrent >= 0){
+    if(shuffleOn){
+      var ni2 = nextChunkIdx();
+      if(ni2 >= 0){ loadChunk(ni2, 0, true); return; }
+    }
+    if(continuousEl.checked && wereAllInCurrent + 1 < WEREALLIN.length){
+      playWereAllIn(wereAllInCurrent + 1, true);
+    }else{
+      wereAllInCurrent = -1;
+      playBtn.innerHTML = '&#9654;';
+    }
+    return;
+  }
   if(chunkMode){
     var ni = nextChunkIdx();
     if(ni >= 0) loadChunk(ni, 0, true);
@@ -1105,6 +1163,15 @@ document.getElementById('prevBtn').addEventListener('click', function(){
     if(christmasCurrent > 0){ playChristmas(christmasCurrent - 1, true); return; }
     audio.currentTime = 0; return;
   }
+  if(typeof wereAllInCurrent !== 'undefined' && wereAllInCurrent >= 0){
+    if(audio.currentTime > 5){ audio.currentTime = 0; return; }
+    if(shuffleOn){
+      var pi2 = prevChunkIdx();
+      if(pi2 >= 0){ loadChunk(pi2, 0, true); return; }
+    }
+    if(wereAllInCurrent > 0){ playWereAllIn(wereAllInCurrent - 1, true); return; }
+    audio.currentTime = 0; return;
+  }
   var prv = prevInQueue();
   if(prv < 0){ audio.currentTime = 0; return; }
   loadEpisode(prv, true);
@@ -1117,6 +1184,14 @@ document.getElementById('nextBtn').addEventListener('click', function(){
       if(ni >= 0){ loadChunk(ni, 0, true); return; }
     }
     if(christmasCurrent + 1 < CHRISTMAS.length) playChristmas(christmasCurrent + 1, true);
+    return;
+  }
+  if(typeof wereAllInCurrent !== 'undefined' && wereAllInCurrent >= 0){
+    if(shuffleOn){
+      var ni2 = nextChunkIdx();
+      if(ni2 >= 0){ loadChunk(ni2, 0, true); return; }
+    }
+    if(wereAllInCurrent + 1 < WEREALLIN.length) playWereAllIn(wereAllInCurrent + 1, true);
     return;
   }
   var nxt = nextInQueue();
@@ -1152,6 +1227,12 @@ document.getElementById('playXmasBtn').addEventListener('click', function(){
   playChristmas(0, true);
   document.querySelector('.card').scrollIntoView({behavior:'smooth', block:'start'});
 });
+document.getElementById('playWaiBtn').addEventListener('click', function(){
+  setShuffle(false);
+  continuousEl.checked = true;
+  playWereAllIn(0, true);
+  document.querySelector('.card').scrollIntoView({behavior:'smooth', block:'start'});
+});
 document.getElementById('shuffleBtn').addEventListener('click', function(){
   if(shuffleOn){ setShuffle(false); }
   else{ startShuffle(); }
@@ -1170,6 +1251,15 @@ if('mediaSession' in navigator){
         if(christmasCurrent > 0) playChristmas(christmasCurrent - 1, true);
         return;
       }
+      if(typeof wereAllInCurrent !== 'undefined' && wereAllInCurrent >= 0){
+        if(audio.currentTime > 5){ audio.currentTime = 0; return; }
+        if(shuffleOn){
+          var pi2 = prevChunkIdx();
+          if(pi2 >= 0){ loadChunk(pi2, 0, true); return; }
+        }
+        if(wereAllInCurrent > 0) playWereAllIn(wereAllInCurrent - 1, true);
+        return;
+      }
       var prv = prevInQueue();
       if(prv >= 0) loadEpisode(prv, true);
     });
@@ -1181,6 +1271,14 @@ if('mediaSession' in navigator){
           if(ni >= 0){ loadChunk(ni, 0, true); return; }
         }
         if(christmasCurrent + 1 < CHRISTMAS.length) playChristmas(christmasCurrent + 1, true);
+        return;
+      }
+      if(typeof wereAllInCurrent !== 'undefined' && wereAllInCurrent >= 0){
+        if(shuffleOn){
+          var ni2 = nextChunkIdx();
+          if(ni2 >= 0){ loadChunk(ni2, 0, true); return; }
+        }
+        if(wereAllInCurrent + 1 < WEREALLIN.length) playWereAllIn(wereAllInCurrent + 1, true);
         return;
       }
       var nxt = nextInQueue();
@@ -1217,6 +1315,8 @@ restorePosition();
   if(s3) s3.addEventListener('click', function(){ setSeason('episodeListS3', true); });
   var xm = document.getElementById('playXmasBtn');
   if(xm) xm.addEventListener('click', function(){ setSeason('episodeListXmas', true); });
+  var wa = document.getElementById('playWaiBtn');
+  if(wa) wa.addEventListener('click', function(){ setSeason('episodeListWai', true); });
 })();
 </script>
 <script>
@@ -1238,6 +1338,7 @@ function playChristmas(i, autoplay){
   exitChunkMode();
   current = -1;
   christmasCurrent = i;
+  if(typeof wereAllInCurrent !== 'undefined') wereAllInCurrent = -1;
   /* If shuffle is on, sync the shuffle position to this Christmas
      episode's queue entry (10000 + i) so next/prev/end advance the
      shuffled queue from here, and preload whatever comes next. */
@@ -1245,7 +1346,8 @@ function playChristmas(i, autoplay){
     shuffleChunkPos = shuffleChunks.indexOf(10000 + i);
     var nx = shuffleChunks[shuffleChunkPos + 1];
     if(typeof nx === 'number'){
-      if(nx >= 10000 && CHRISTMAS[nx - 10000]) preloadUrl(CHRISTMAS[nx - 10000].file);
+      if(nx >= 20000 && typeof WEREALLIN !== 'undefined' && WEREALLIN[nx - 20000]) preloadUrl(WEREALLIN[nx - 20000].file);
+      else if(nx >= 10000 && CHRISTMAS[nx - 10000]) preloadUrl(CHRISTMAS[nx - 10000].file);
       else if(CHUNKS[nx]) preloadUrl(CHUNK_BASE + CHUNKS[nx].file);
     }
   }
@@ -1291,6 +1393,73 @@ function buildChristmasList(){
   });
 }
 buildChristmasList();
+</script>
+<script>
+/* ---- We're All In (combined player only, Hanna 2026-12-10) ----
+   Separate show: own WEREALLIN array and list, NOT in EPISODES, so
+   Play All, ordered chunk playback and the auto-update poller never
+   touch it. "Play We're All In" plays its episodes back-to-back.
+   Shuffle includes them as queue entries 20000 + index. */
+var wereAllInCurrent = -1;
+function playWereAllIn(i, autoplay){
+  var ep = WEREALLIN[i];
+  if(!ep) return;
+  loadSeq++;
+  exitChunkMode();
+  current = -1;
+  christmasCurrent = -1;
+  wereAllInCurrent = i;
+  if(shuffleOn && shuffleChunks.indexOf(20000 + i) >= 0){
+    shuffleChunkPos = shuffleChunks.indexOf(20000 + i);
+    var nx = shuffleChunks[shuffleChunkPos + 1];
+    if(typeof nx === 'number'){
+      if(nx >= 20000 && WEREALLIN[nx - 20000]) preloadUrl(WEREALLIN[nx - 20000].file);
+      else if(nx >= 10000 && CHRISTMAS[nx - 10000]) preloadUrl(CHRISTMAS[nx - 10000].file);
+      else if(CHUNKS[nx]) preloadUrl(CHUNK_BASE + CHUNKS[nx].file);
+    }
+  }
+  audio.src = ep.file;
+  audio.load();
+  nowTitle.textContent = 'We\u2019re All In Episode ' + ep.n + ' \u2014 ' + ep.title;
+  nowSub.textContent = ep.desc + ' \u00b7 ' + ep.dur;
+  nowPos.textContent = 'Episode ' + ep.n + ' \u00b7 ' + (i + 1) +
+    ' of ' + WEREALLIN.length + ' \u00b7 We\u2019re All In';
+  markCurrent();
+  refreshSeekDisplay();
+  savePosition(0);
+  if('mediaSession' in navigator){
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: 'We\u2019re All In Episode ' + ep.n + ' \u2014 ' + ep.title,
+      artist: 'Crossroads Studios',
+      album: 'We\u2019re All In'
+    });
+  }
+  if(autoplay){
+    var p = audio.play();
+    if(p && p.catch) p.catch(function(){ /* waiting for a tap is fine */ });
+  }
+}
+function buildWereAllInList(){
+  var list = document.getElementById('episodeListWai');
+  if(!list) return;
+  WEREALLIN.forEach(function(ep, i){
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'wai-btn-' + i;
+    b.innerHTML =
+      '<span class="num">' + ep.n + '</span>' +
+      '<span style="flex:1;min-width:0;text-align:left">' +
+        '<h3>Episode ' + ep.n + ' \u2014 ' + ep.title + '</h3>' +
+        '<p>' + ep.desc + '</p>' +
+      '</span>' +
+      '<span class="dur">' + ep.dur + '</span>';
+    b.addEventListener('click', function(){ playWereAllIn(i, true); });
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+}
+buildWereAllInList();
 </script>
 </body>
 </html>
