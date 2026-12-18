@@ -85,7 +85,7 @@
     <img class="cover" src="cover.jpg" alt="Crossroads — a wooden signpost at a crossroads at golden dusk">
     <h1>Crossroads</h1>
     <p class="tag">Christian Stories for Teens and Young Adults</p>
-    <p class="meta">Hosted by Ellie Grant &amp; Marcus Lee &middot; All episodes &middot; 82 episodes &middot; about 31 hours 47 minutes</p>
+    <p class="meta">Hosted by Ellie Grant &amp; Marcus Lee &middot; All episodes &middot; 83 episodes &middot; about 32 hours 01 minutes</p>
   </header>
 
   <div class="row">
@@ -95,6 +95,7 @@
     <button class="btn btn-ghost" id="playS1Btn">&#9654; Play Season 1</button>
     <button class="btn btn-ghost" id="playS2Btn">&#9654; Play Season 2</button>
     <button class="btn btn-ghost" id="playS3Btn">&#9654; Play Season 3</button>
+    <button class="btn btn-ghost" id="playS4Btn">&#9654; Play Season 4</button>
     <button class="btn btn-ghost" id="playXmasBtn">&#9654; Play Christmas Special</button>
     <button class="btn btn-ghost" id="playWaiBtn">&#9654; Play We're All In</button>
   </div>
@@ -128,6 +129,8 @@
   <ol class="ep collapsed" id="episodeListS2"></ol>
   <h2 class="season-head"><button type="button" class="season-toggle" data-list="episodeListS3" aria-expanded="true">Season 3 <span class="chev">&#9662;</span></button></h2>
   <ol class="ep" id="episodeListS3"></ol>
+  <h2 class="season-head"><button type="button" class="season-toggle" data-list="episodeListS4" aria-expanded="true">Season 4 <span class="chev">&#9662;</span></button></h2>
+  <ol class="ep" id="episodeListS4"></ol>
   <h2 class="season-head"><button type="button" class="season-toggle" data-list="episodeListXmas" aria-expanded="false">A Crossroads Christmas Special: Home for Christmas <span class="chev">&#9656;</span></button></h2>
   <ol class="ep collapsed" id="episodeListXmas"></ol>
   <h2 class="season-head"><button type="button" class="season-toggle" data-list="episodeListWai" aria-expanded="false">We're All In &mdash; Teen Sitcom <span class="chev">&#9656;</span></button></h2>
@@ -148,7 +151,7 @@
       <a href="https://open.spotify.com/show/4kSRaNLoz4u34nFCMUw7KV">Spotify</a>
       &middot; full-quality files are in the
       <a href="https://drive.google.com/drive/folders/1zNoCW9XyDUiQQUxf0HjsmCOz8lzkna_N">Google Drive folder</a>
-      &middot; all 82 episodes on one page:
+      &middot; all 83 episodes on one page:
       <a href="https://crossroadsadventist.github.io/crossroads/">All Episodes</a>.
     </p>
   </section>
@@ -163,6 +166,7 @@
       <a href="https://crossroadsadventist.github.io/crossroads-season-1/">Season 1 player</a>
       <a href="https://crossroadsadventist.github.io/crossroads-season-2/">Season 2 player</a>
       <a href="https://crossroadsadventist.github.io/crossroads-season-3/">Season 3 player</a>
+      <a href="https://crossroadsadventist.github.io/crossroads-season-4/">Season 4 player</a>
       <a href="https://crossroadsadventist.github.io/crossroads-christmas/">Christmas Special player</a>
       <a href="https://crossroadsadventist.github.io/were-all-in/">We're All In player</a>
     </p>
@@ -337,6 +341,8 @@ var EPISODES = [
    desc:"Silas Rendell, 16, is drowning in deadlines when his friend Tobin shows him how an AI can write his whole history essay in under a minute. Silas has to decide whether handing in words that are not his is really harmless, and what honest work costs when a shortcut would be so much easier. With pressure mounting and the deadline hours away, he faces a choice between a polished lie and an imperfect truth. Ellie and Marcus reflect on Proverbs 11:1 and Colossians 3:9-10, and on putting off the old self."},
   {n:82, title:"The Apology I Deleted", dur:"21:36", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-82-the-apology-i-deleted.mp3",
    desc:"Tamsin Vale, 15, spreads an unproven rumour that her friend Rocco Bennett got assessment answers early, then writes him a real apology and deletes it out of pride. With the friendship strained and the rumour still circulating in their study group, she has to decide whether honesty matters more than saving face. Her mother Odette helps her see that a sincere apology cannot control how the other person responds. Ellie and Marcus reflect on James 4:6 and Proverbs 28:13, humility, confession, and making things right."},
+  {n:83, title:"The Seat I Saved", dur:"14:18", file:"https://crossroadsadventist.github.io/crossroads-season-2/episode-83-the-seat-i-saved.mp3",
+   desc:"Fifteen-year-old Yara has saved the best seat at the church family supper for her best friend Selin, complete with a name card. When shy new girl Noor arrives and cannot find anywhere to sit, Yara must decide whether to hold on to her plan or make room at the table. Aunt Rima's reminder that gatherings are opportunities to welcome someone new stays with her as the hall fills up. Ellie and Marcus reflect on Luke 14 and Jesus' teaching about inviting people who are often overlooked."},
 ];
 var CHRISTMAS = [
   {n:1, title:"All I Want for Christmas", dur:"19:44", file:"https://crossroadsadventist.github.io/crossroads-christmas/episode-1-all-i-want-for-christmas.mp3",
@@ -413,9 +419,9 @@ var CHUNKS = [
   {file:"continuous-s2-part13.mp3", season:"s2", part:13, episodes:[77, 78, 79, 80, 81],
    titles:["Running on Empty", "The Odd One Out", "On the Clock", "The Talent Show", "The Essay I Didn't Write"],
    starts:[0.0, 1321.53, 2533.47, 3913.64, 5921.8], dur:6869.56},
-  {file:"continuous-s2-part14.mp3", season:"s2", part:14, episodes:[82],
-   titles:["The Apology I Deleted"],
-   starts:[0.0], dur:1296.35},
+  {file:"continuous-s2-part14.mp3", season:"s2", part:14, episodes:[82, 83],
+   titles:["The Apology I Deleted", "The Seat I Saved"],
+   starts:[0.0, 1296.35], dur:2154.1},
 ];
 
 var audio = document.getElementById('player');
@@ -657,7 +663,8 @@ function listTargetFor(ep){
   var s1 = document.getElementById('episodeListS1');
   var s2 = document.getElementById('episodeListS2');
   var s3 = document.getElementById('episodeListS3');
-  if(s1 && s2) return (ep.n <= 21 ? s1 : (s3 && ep.n >= 63 ? s3 : s2));
+  var s4 = document.getElementById('episodeListS4');
+  if(s1 && s2) return (ep.n <= 21 ? s1 : (s4 && ep.n >= 83 ? s4 : (s3 && ep.n >= 63 ? s3 : s2)));
   return document.getElementById('episodeList');
 }
 
@@ -1234,6 +1241,12 @@ document.getElementById('playS3Btn').addEventListener('click', function(){
   playEpisodeContinuous(62);
   document.querySelector('.card').scrollIntoView({behavior:'smooth', block:'start'});
 });
+document.getElementById('playS4Btn').addEventListener('click', function(){
+  setShuffle(false);
+  continuousEl.checked = true;
+  playEpisodeContinuous(82);
+  document.querySelector('.card').scrollIntoView({behavior:'smooth', block:'start'});
+});
 document.getElementById('playXmasBtn').addEventListener('click', function(){
   setShuffle(false);
   continuousEl.checked = true;
@@ -1326,6 +1339,8 @@ restorePosition();
   if(s2) s2.addEventListener('click', function(){ setSeason('episodeListS2', true); });
   var s3 = document.getElementById('playS3Btn');
   if(s3) s3.addEventListener('click', function(){ setSeason('episodeListS3', true); });
+  var s4 = document.getElementById('playS4Btn');
+  if(s4) s4.addEventListener('click', function(){ setSeason('episodeListS4', true); });
   var xm = document.getElementById('playXmasBtn');
   if(xm) xm.addEventListener('click', function(){ setSeason('episodeListXmas', true); });
   var wa = document.getElementById('playWaiBtn');
