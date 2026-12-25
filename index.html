@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<!-- queue swipe v3 2026-12-25 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Crossroads — All Episodes | Christian Stories for Teens and Young Adults</title>
 <meta name="description" content="Crossroads: a Christian audio drama series for teens and young adults. Hosts Ellie Grant and Marcus Lee introduce each story, then a full cast brings it to life.">
@@ -87,10 +89,15 @@
     box-shadow:inset 0 0 0 1px var(--gold)}
   .q-swipe-action{position:absolute;inset:0;display:flex;
     justify-content:space-between;align-items:stretch;background:var(--gold)}
-  .q-swipe-action button{all:unset;cursor:pointer;width:76px;display:flex;
+  .q-swipe-action button{all:unset;cursor:pointer;width:84px;display:flex;
     align-items:center;justify-content:center;color:#241a08;
     font-size:1.7rem;font-weight:700}
   .q-swipe-action button.added{font-size:1.3rem}
+  /* subtle slide hint at row edge */
+  .ep li>button{padding-right:22px}
+  .ep li>button::after{content:"\203A";position:absolute;right:5px;top:50%;
+    transform:translateY(-50%);color:var(--muted);opacity:.55;
+    font-size:1.15rem;pointer-events:none}
   #queueCard h2{margin:0 0 4px;font-size:1.15rem;color:var(--gold-soft)}
   #queueCard .q-note{color:var(--muted);font-size:.88rem;margin:0 0 10px}
   #queueList{list-style:none;margin:0;padding:0}
@@ -1595,7 +1602,7 @@ function closeSwipeRow(row){
 function attachSwipeQueue(li, row, makeItem, label){
   var action = document.createElement('div');
   action.className = 'q-swipe-action';
-  [76, -76].forEach(function(openX){
+  [84, -84].forEach(function(openX){
     var plus = document.createElement('button');
     plus.type = 'button';
     plus.className = 'q-plus';
@@ -1632,9 +1639,9 @@ function attachSwipeQueue(li, row, makeItem, label){
     if(startX === null) return;
     var mx = ev.clientX - startX, my = ev.clientY - startY;
     if(!decided){
-      if(Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+      if(Math.abs(mx) < 6 && Math.abs(my) < 6) return;
       decided = true;
-      if(Math.abs(mx) > Math.abs(my) * 1.2){
+      if(Math.abs(mx) > Math.abs(my)){
         dragging = true;
         try{ row.setPointerCapture(ev.pointerId); }catch(e){}
       }else{
@@ -1645,7 +1652,7 @@ function attachSwipeQueue(li, row, makeItem, label){
     }
     if(!dragging) return;
     ev.preventDefault();
-    dx = Math.max(-84, Math.min(84, baseX + mx));
+    dx = Math.max(-92, Math.min(92, baseX + mx));
     row.style.transform = 'translateX(' + dx + 'px)';
   });
   function endSwipe(){
@@ -1656,8 +1663,8 @@ function attachSwipeQueue(li, row, makeItem, label){
     if(!wasDragging) return;
     suppressClick = true;
     setTimeout(function(){ suppressClick = false; }, 350);
-    if(dx > 40) setOpen(76);
-    else if(dx < -40) setOpen(-76);
+    if(dx > 26) setOpen(84);
+    else if(dx < -26) setOpen(-84);
     else closeSwipeRow(row);
   }
   row.addEventListener('pointerup', endSwipe);
