@@ -77,14 +77,20 @@
     .num{flex-basis:24px}
   }
 
-  /* Up Next queue (2026-12-25) */
-  .ep li{display:flex;align-items:stretch;gap:6px}
-  .ep button{flex:1;min-width:0;width:auto}
-  .ep button.q-add{flex:0 0 auto;all:unset;cursor:pointer;align-self:center;
-    border:1px solid var(--gold);color:var(--gold-soft);border-radius:999px;
-    padding:8px 13px;font-size:.88rem;font-weight:700;white-space:nowrap}
-  .ep button.q-add:active{background:var(--gold);color:#241a08}
-  .ep button.q-add.added{background:var(--gold);color:#241a08}
+  /* Up Next queue (2026-12-25; swipe rework same day -- previous row
+     layout restored, slide an episode sideways to reveal +) */
+  .ep li{position:relative;overflow:hidden;border-radius:12px}
+  .ep li>button{position:relative;z-index:1;background:var(--bg);
+    touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .ep li>button:hover{background:var(--card2)}
+  .ep li>button.current{background:var(--playing);outline:none;
+    box-shadow:inset 0 0 0 1px var(--gold)}
+  .q-swipe-action{position:absolute;inset:0;display:flex;
+    justify-content:space-between;align-items:stretch;background:var(--gold)}
+  .q-swipe-action button{all:unset;cursor:pointer;width:76px;display:flex;
+    align-items:center;justify-content:center;color:#241a08;
+    font-size:1.7rem;font-weight:700}
+  .q-swipe-action button.added{font-size:1.3rem}
   #queueCard h2{margin:0 0 4px;font-size:1.15rem;color:var(--gold-soft)}
   #queueCard .q-note{color:var(--muted);font-size:.88rem;margin:0 0 10px}
   #queueList{list-style:none;margin:0;padding:0}
@@ -126,7 +132,7 @@
 
   <section class="card" aria-label="Now playing">
     <p class="now-title" id="nowTitle">Nothing playing yet</p>
-    <p class="now-sub" id="nowSub">Pick an episode below, or press Play All.</p>
+    <p class="now-sub" id="nowSub">Pick an episode below, or press Play All. Slide an episode sideways and tap + to add it to your queue.</p>
     <p class="now-pos" id="nowPos"></p>
     <div class="seek">
       <time id="curTime">0:00</time>
@@ -148,7 +154,8 @@
   <section class="card" id="queueCard" aria-label="Up Next queue" hidden>
     <h2 id="queueHead">Up Next</h2>
     <p class="q-note">These play next, in order. Slide the &#9776; handle to
-      reorder, tap an episode to play it now, or tap &#10005; to remove it.</p>
+      reorder, tap an episode to play it now, or tap &#10005; to remove it.
+      Slide any episode sideways and tap + to add it here.</p>
     <ol id="queueList"></ol>
     <button class="btn btn-ghost" id="queueClear" type="button">Clear queue</button>
   </section>
@@ -689,7 +696,8 @@ function appendEpisode(ep, i){
     '<span class="dur">' + ep.dur + '</span>';
   b.addEventListener('click', function(){ playEpisodeContinuous(i); });
   li.appendChild(b);
-  li.appendChild(makeQueueButton(ep, 'ep', i));
+  attachSwipeQueue(li, b, function(){ return queueItemFor(ep, 'ep', i); },
+                   'Episode ' + ep.n);
   var target = listTargetFor(ep);
   if(target) target.appendChild(li);
 }
@@ -1388,7 +1396,7 @@ if('mediaSession' in navigator){
 
 /* ---- Up Next queue (Hanna, 2026-12-25: "create a queue ... like on
    Spotify", slide to reorder) ----
-   Tap "+ Queue" on any episode to line it up. Queued episodes play
+   Slide any episode sideways and tap + to line it up. Queued episodes play
    next, in order, before Play All / shuffle carries on. Drag the
    handle (☰) to slide an episode up or down the queue, tap a queued
    episode to play it now, tap ✕ to remove it. The queue is saved on
@@ -1433,7 +1441,7 @@ function addToQueue(item, btn){
   preloadNext();
   if(btn){
     var old = btn.innerHTML;
-    btn.innerHTML = '&#10003; Added';
+    btn.innerHTML = '&#10003;';
     btn.classList.add('added');
     setTimeout(function(){ btn.innerHTML = old; btn.classList.remove('added'); }, 1300);
   }
@@ -1571,14 +1579,101 @@ function attachQueueDrag(handle, li, qi){
     handle.addEventListener('pointercancel', onUp);
   });
 }
-function makeQueueButton(ep, kind, idx){
-  var q = document.createElement('button');
-  q.type = 'button';
-  q.className = 'q-add';
-  q.innerHTML = '+ Queue';
-  q.setAttribute('aria-label', 'Add Episode ' + ep.n + ' to queue');
-  q.addEventListener('click', function(){ addToQueue(queueItemFor(ep, kind, idx), q); });
-  return q;
+/* Swipe-to-queue (Hanna, 2026-12-25 rework): previous row layout
+   restored -- no always-visible queue buttons. Slide an episode
+   sideways (touch or mouse drag) to reveal a + option, tap + to add
+   it to the queue; the row slides back. Vertical scrolling and
+   tap-to-play are untouched. */
+var openSwipeRow = null;
+function closeSwipeRow(row){
+  if(!row) return;
+  row._swipeOpen = 0;
+  row.style.transition = 'transform .18s ease';
+  row.style.transform = '';
+  if(openSwipeRow === row) openSwipeRow = null;
+}
+function attachSwipeQueue(li, row, makeItem, label){
+  var action = document.createElement('div');
+  action.className = 'q-swipe-action';
+  [76, -76].forEach(function(openX){
+    var plus = document.createElement('button');
+    plus.type = 'button';
+    plus.className = 'q-plus';
+    plus.innerHTML = '+';
+    plus.setAttribute('aria-label', 'Add ' + label + ' to queue');
+    plus.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      addToQueue(makeItem(), plus);
+      setTimeout(function(){ closeSwipeRow(row); }, 650);
+    });
+    plus.addEventListener('focus', function(){ setOpen(openX); });
+    action.appendChild(plus);
+  });
+  li.appendChild(action);
+  function setOpen(openX){
+    if(openSwipeRow && openSwipeRow !== row) closeSwipeRow(openSwipeRow);
+    row._swipeOpen = openX;
+    openSwipeRow = row;
+    row.style.transition = 'transform .18s ease';
+    row.style.transform = 'translateX(' + openX + 'px)';
+  }
+  var startX = null, startY = 0, baseX = 0, dx = 0;
+  var dragging = false, decided = false, suppressClick = false;
+  row.addEventListener('pointerdown', function(ev){
+    if(ev.button !== undefined && ev.button !== 0) return;
+    if(ev.target && ev.target.closest && ev.target.closest('audio')) return;
+    if(openSwipeRow && openSwipeRow !== row) closeSwipeRow(openSwipeRow);
+    startX = ev.clientX; startY = ev.clientY;
+    baseX = row._swipeOpen || 0; dx = baseX;
+    dragging = false; decided = false;
+    row.style.transition = 'none';
+  });
+  row.addEventListener('pointermove', function(ev){
+    if(startX === null) return;
+    var mx = ev.clientX - startX, my = ev.clientY - startY;
+    if(!decided){
+      if(Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+      decided = true;
+      if(Math.abs(mx) > Math.abs(my) * 1.2){
+        dragging = true;
+        try{ row.setPointerCapture(ev.pointerId); }catch(e){}
+      }else{
+        startX = null;
+        row.style.transition = '';
+        return;
+      }
+    }
+    if(!dragging) return;
+    ev.preventDefault();
+    dx = Math.max(-84, Math.min(84, baseX + mx));
+    row.style.transform = 'translateX(' + dx + 'px)';
+  });
+  function endSwipe(){
+    if(startX === null) return;
+    var wasDragging = dragging;
+    startX = null; dragging = false;
+    row.style.transition = 'transform .18s ease';
+    if(!wasDragging) return;
+    suppressClick = true;
+    setTimeout(function(){ suppressClick = false; }, 350);
+    if(dx > 40) setOpen(76);
+    else if(dx < -40) setOpen(-76);
+    else closeSwipeRow(row);
+  }
+  row.addEventListener('pointerup', endSwipe);
+  row.addEventListener('pointercancel', endSwipe);
+  row.addEventListener('click', function(ev){
+    if(ev.target && ev.target.closest && ev.target.closest('audio')) return;
+    if(suppressClick){
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      suppressClick = false;
+      return;
+    }
+    if(row._swipeOpen){
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      closeSwipeRow(row);
+    }
+  }, true);
 }
 
 document.getElementById('queueClear').addEventListener('click', function(){
@@ -1707,7 +1802,8 @@ function buildChristmasList(){
       '<span class="dur">' + ep.dur + '</span>';
     b.addEventListener('click', function(){ playChristmas(i, true); });
     li.appendChild(b);
-    li.appendChild(makeQueueButton(ep, 'xmas', i));
+    attachSwipeQueue(li, b, function(){ return queueItemFor(ep, 'xmas', i); },
+                     'Christmas Episode ' + ep.n);
     list.appendChild(li);
   });
 }
@@ -1775,7 +1871,8 @@ function buildWereAllInList(){
       '<span class="dur">' + ep.dur + '</span>';
     b.addEventListener('click', function(){ playWereAllIn(i, true); });
     li.appendChild(b);
-    li.appendChild(makeQueueButton(ep, 'wai', i));
+    attachSwipeQueue(li, b, function(){ return queueItemFor(ep, 'wai', i); },
+                     "We're All In Episode " + ep.n);
     list.appendChild(li);
   });
 }
