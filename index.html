@@ -182,6 +182,8 @@
   <ol class="ep collapsed" id="episodeListXmas"></ol>
   <h2 class="season-head"><button type="button" class="season-toggle" data-list="episodeListWai" aria-expanded="false">We're All In &mdash; Teen Sitcom <span class="chev">&#9656;</span></button></h2>
   <ol class="ep collapsed" id="episodeListWai"></ol>
+  <h2 class="season-head">Season 4 Special &mdash; Mini Movie</h2>
+  <ol class="ep" id="episodeListSpecial"></ol>
   <h2 class="season-head">A Thank-You Message &mdash; Almost 100 Episodes</h2>
   <p style="margin:6px 4px">Poppy, Coco and Florence thank you for listening as Crossroads approaches Episode 100. (0:51)</p>
   <audio controls preload="none" src="thank-you-message.mp3" style="width:100%;margin:6px 0 14px"></audio>
@@ -732,6 +734,9 @@ function markCurrent(){
       if(b) b.classList.toggle('current', i === wereAllInCurrent);
     });
   }
+  var sb = document.getElementById('special-btn-0');
+  if(sb) sb.classList.toggle('current',
+    typeof specialCurrent !== 'undefined' && specialCurrent >= 0);
 }
 
 /* ---- Auto-update: pick up newly published episodes without a refresh ----
@@ -882,6 +887,7 @@ function playEpisodeContinuous(i){
   if(!ep) return;
   if(typeof christmasCurrent !== 'undefined') christmasCurrent = -1;
   if(typeof wereAllInCurrent !== 'undefined') wereAllInCurrent = -1;
+  if(typeof specialCurrent !== 'undefined') specialCurrent = -1;
   if(userQueue.length){ loadEpisode(i, true); return; }
   var c = chunkForEpisode(ep.n);
   if(c){ loadChunk(c.ci, c.at, true); return; }
@@ -955,6 +961,7 @@ function loadChunk(ci, startAt, autoplay){
   if(ci < 0 || ci >= CHUNKS.length) return;
   if(typeof christmasCurrent !== 'undefined') christmasCurrent = -1;
   if(typeof wereAllInCurrent !== 'undefined') wereAllInCurrent = -1;
+  if(typeof specialCurrent !== 'undefined') specialCurrent = -1;
   loadSeq++;
   chunkMode = true;
   chunkIdx = ci;
@@ -1098,6 +1105,7 @@ function loadEpisode(i, autoplay){
   if(i < 0 || i >= EPISODES.length) return;
   if(typeof christmasCurrent !== 'undefined') christmasCurrent = -1;
   if(typeof wereAllInCurrent !== 'undefined') wereAllInCurrent = -1;
+  if(typeof specialCurrent !== 'undefined') specialCurrent = -1;
   loadSeq++;
   exitChunkMode();
   current = i;
@@ -1125,6 +1133,10 @@ function loadEpisode(i, autoplay){
 }
 
 function togglePlay(){
+  if(typeof specialCurrent !== 'undefined' && specialCurrent >= 0){
+    if(audio.paused){ audio.play(); } else { audio.pause(); }
+    return;
+  }
   if(typeof christmasCurrent !== 'undefined' && christmasCurrent >= 0){
     if(audio.paused){ audio.play(); } else { audio.pause(); }
     return;
@@ -1217,6 +1229,12 @@ audio.addEventListener('ended', function(){
     }
     return;
   }
+  if(typeof specialCurrent !== 'undefined' && specialCurrent >= 0){
+    specialCurrent = -1;
+    playBtn.innerHTML = '&#9654;';
+    markCurrent();
+    return;
+  }
   if(chunkMode){
     var ni = nextChunkIdx();
     if(ni >= 0) loadChunk(ni, 0, true);
@@ -1261,6 +1279,9 @@ seek.addEventListener('input', function(){
 playBtn.addEventListener('click', togglePlay);
 document.getElementById('prevBtn').addEventListener('click', function(){
   if(chunkMode){ prevChunkEpisode(); return; }
+  if(typeof specialCurrent !== 'undefined' && specialCurrent >= 0){
+    audio.currentTime = 0; return;
+  }
   if(typeof christmasCurrent !== 'undefined' && christmasCurrent >= 0){
     if(audio.currentTime > 5){ audio.currentTime = 0; return; }
     if(shuffleOn){
@@ -1286,6 +1307,7 @@ document.getElementById('prevBtn').addEventListener('click', function(){
 document.getElementById('nextBtn').addEventListener('click', function(){
   if(userQueue.length){ advanceQueue(); return; }
   if(chunkMode){ nextChunkEpisode(); return; }
+  if(typeof specialCurrent !== 'undefined' && specialCurrent >= 0) return;
   if(typeof christmasCurrent !== 'undefined' && christmasCurrent >= 0){
     if(shuffleOn){
       var ni = nextChunkIdx();
@@ -1356,6 +1378,9 @@ if('mediaSession' in navigator){
   try{
     navigator.mediaSession.setActionHandler('previoustrack', function(){
       if(chunkMode){ prevChunkEpisode(); return; }
+      if(typeof specialCurrent !== 'undefined' && specialCurrent >= 0){
+        audio.currentTime = 0; return;
+      }
       if(typeof christmasCurrent !== 'undefined' && christmasCurrent >= 0){
         if(audio.currentTime > 5){ audio.currentTime = 0; return; }
         if(shuffleOn){
@@ -1380,6 +1405,7 @@ if('mediaSession' in navigator){
     navigator.mediaSession.setActionHandler('nexttrack', function(){
       if(userQueue.length){ advanceQueue(); return; }
       if(chunkMode){ nextChunkEpisode(); return; }
+      if(typeof specialCurrent !== 'undefined' && specialCurrent >= 0) return;
       if(typeof christmasCurrent !== 'undefined' && christmasCurrent >= 0){
         if(shuffleOn){
           var ni = nextChunkIdx();
@@ -1424,6 +1450,7 @@ function queueItemFor(ep, kind, idx){
           file: ep.file};
 }
 function queueLabel(item){
+  if(item.kind === 'special') return 'Season 4 Special \u2014 ' + item.title;
   if(item.kind === 'xmas') return 'Christmas Episode ' + item.n + ' \u2014 ' + item.title;
   if(item.kind === 'wai') return 'We\u2019re All In Episode ' + item.n + ' \u2014 ' + item.title;
   return 'Episode ' + item.n + ' \u2014 ' + item.title;
@@ -1473,6 +1500,9 @@ function addToQueue(item, btn){
   }
 }
 function playQueueItem(item){
+  if(item.kind === 'special' && typeof playSpecial === 'function'){
+    playSpecial(true); return;
+  }
   if(item.kind === 'xmas' && typeof playChristmas === 'function'){
     playChristmas(item.idx, true); return;
   }
@@ -1761,6 +1791,7 @@ function playChristmas(i, autoplay){
   current = -1;
   christmasCurrent = i;
   if(typeof wereAllInCurrent !== 'undefined') wereAllInCurrent = -1;
+  if(typeof specialCurrent !== 'undefined') specialCurrent = -1;
   /* If shuffle is on, sync the shuffle position to this Christmas
      episode's queue entry (10000 + i) so next/prev/end advance the
      shuffled queue from here, and preload whatever comes next. */
@@ -1833,6 +1864,7 @@ function playWereAllIn(i, autoplay){
   current = -1;
   christmasCurrent = -1;
   wereAllInCurrent = i;
+  if(typeof specialCurrent !== 'undefined') specialCurrent = -1;
   if(shuffleOn && shuffleChunks.indexOf(20000 + i) >= 0){
     shuffleChunkPos = shuffleChunks.indexOf(20000 + i);
     var nx = shuffleChunks[shuffleChunkPos + 1];
@@ -1887,5 +1919,65 @@ function buildWereAllInList(){
 }
 buildWereAllInList();
 </script>
-</body>
+<script>
+/* ---- Season 4 Special: "Will You Go With Me?" (Mini Movie) ----
+   Unnumbered special (Hanna's plot, Poppy-produced 2026-12-26;
+   published 2026-12-27). Own SPECIAL object + list, NOT in EPISODES,
+   so Play All, ordered chunk playback, shuffle and the auto-update
+   poller never touch it. Tap to play; slide sideways and tap + to
+   queue it like any episode. */
+var SPECIAL = {title:"Will You Go With Me? (Mini Movie)", n:0, dur:"38:41",
+  file:"will-you-go-with-me.mp3",
+  desc:"David Bennett has liked Arielle Brooks for months, and with senior prom three weeks away, his best friends appoint themselves his dating coaches. Their grand promposal plans keep going hilariously wrong, and Arielle is starting to notice something is up. As prom night approaches, David has to decide whether a big gesture is really what matters. A Crossroads mini movie about honesty, respect, patience, and keeping God at the centre."};
+var specialCurrent = -1;
+function playSpecial(autoplay){
+  loadSeq++;
+  exitChunkMode();
+  current = -1;
+  if(typeof christmasCurrent !== 'undefined') christmasCurrent = -1;
+  if(typeof wereAllInCurrent !== 'undefined') wereAllInCurrent = -1;
+  if(typeof specialCurrent !== 'undefined') specialCurrent = -1;
+  specialCurrent = 0;
+  audio.src = SPECIAL.file;
+  audio.load();
+  nowTitle.textContent = 'Season 4 Special \u2014 ' + SPECIAL.title;
+  nowSub.textContent = SPECIAL.desc + ' \u00b7 ' + SPECIAL.dur;
+  nowPos.textContent = 'Season 4 Special \u00b7 Mini Movie';
+  markCurrent();
+  refreshSeekDisplay();
+  savePosition(0);
+  if('mediaSession' in navigator){
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: 'Season 4 Special \u2014 ' + SPECIAL.title,
+      artist: 'Crossroads',
+      album: 'Crossroads \u2014 Season 4 Special'
+    });
+  }
+  if(autoplay){
+    var p = audio.play();
+    if(p && p.catch) p.catch(function(){ /* waiting for a tap is fine */ });
+  }
+}
+function buildSpecialList(){
+  var list = document.getElementById('episodeListSpecial');
+  if(!list) return;
+  var li = document.createElement('li');
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.id = 'special-btn-0';
+  b.innerHTML =
+    '<span class="num">&#9733;</span>' +
+    '<span style="flex:1;min-width:0;text-align:left">' +
+      '<h3>' + SPECIAL.title + '</h3>' +
+      '<p>' + SPECIAL.desc + '</p>' +
+    '</span>' +
+    '<span class="dur">' + SPECIAL.dur + '</span>';
+  b.addEventListener('click', function(){ playSpecial(true); });
+  li.appendChild(b);
+  attachSwipeQueue(li, b, function(){ return queueItemFor(SPECIAL, 'special', 0); },
+                   'the Season 4 special');
+  list.appendChild(li);
+}
+buildSpecialList();
+</script></body>
 </html>
