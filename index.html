@@ -182,8 +182,6 @@
   <ol class="ep collapsed" id="episodeListXmas"></ol>
   <h2 class="season-head"><button type="button" class="season-toggle" data-list="episodeListWai" aria-expanded="false">We're All In &mdash; Teen Sitcom <span class="chev">&#9656;</span></button></h2>
   <ol class="ep collapsed" id="episodeListWai"></ol>
-  <h2 class="season-head">Season 4 Special &mdash; Mini Movie</h2>
-  <ol class="ep" id="episodeListSpecial"></ol>
   <h2 class="season-head">A Thank-You Message &mdash; Almost 100 Episodes</h2>
   <p style="margin:6px 4px">Poppy, Coco and Florence thank you for listening as Crossroads approaches Episode 100. (0:51)</p>
   <audio controls preload="none" src="thank-you-message.mp3" style="width:100%;margin:6px 0 14px"></audio>
@@ -1452,7 +1450,7 @@ function queueItemFor(ep, kind, idx){
           file: ep.file};
 }
 function queueLabel(item){
-  if(item.kind === 'special') return 'Season 4 Special \u2014 ' + item.title;
+  if(item.kind === 'special') return 'Season 4 \u2014 ' + item.title;
   if(item.kind === 'xmas') return 'Christmas Episode ' + item.n + ' \u2014 ' + item.title;
   if(item.kind === 'wai') return 'We\u2019re All In Episode ' + item.n + ' \u2014 ' + item.title;
   return 'Episode ' + item.n + ' \u2014 ' + item.title;
@@ -1922,9 +1920,10 @@ function buildWereAllInList(){
 buildWereAllInList();
 </script>
 <script>
-/* ---- Season 4 Special: "Will You Go With Me?" (Mini Movie) ----
+/* ---- Season 4: "Will You Go With Me?" (Mini Movie) ----
    Unnumbered special (Hanna's plot, Poppy-produced 2026-12-26;
-   published 2026-12-27). Own SPECIAL object + list, NOT in EPISODES,
+   published 2026-12-27). Own SPECIAL object, NOT in EPISODES (listed first in the
+   Season 4 list per Hanna 2026-12-28, no separate section),
    so Play All, ordered chunk playback, shuffle and the auto-update
    poller never touch it. Tap to play; slide sideways and tap + to
    queue it like any episode. */
@@ -1942,17 +1941,17 @@ function playSpecial(autoplay){
   specialCurrent = 0;
   audio.src = SPECIAL.file;
   audio.load();
-  nowTitle.textContent = 'Season 4 Special \u2014 ' + SPECIAL.title;
+  nowTitle.textContent = 'Season 4 \u2014 ' + SPECIAL.title;
   nowSub.textContent = SPECIAL.desc + ' \u00b7 ' + SPECIAL.dur;
-  nowPos.textContent = 'Season 4 Special \u00b7 Mini Movie';
+  nowPos.textContent = 'Season 4 \u00b7 Mini Movie';
   markCurrent();
   refreshSeekDisplay();
   savePosition(0);
   if('mediaSession' in navigator){
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: 'Season 4 Special \u2014 ' + SPECIAL.title,
+      title: 'Season 4 \u2014 ' + SPECIAL.title,
       artist: 'Crossroads',
-      album: 'Crossroads \u2014 Season 4 Special'
+      album: 'Crossroads \u2014 Season 4'
     });
   }
   if(autoplay){
@@ -1961,7 +1960,9 @@ function playSpecial(autoplay){
   }
 }
 function buildSpecialList(){
-  var list = document.getElementById('episodeListSpecial');
+  /* Hanna 2026-12-28: no separate section - the mini movie is listed
+     first in the Season 4 episode list, before Episode 83. */
+  var list = document.getElementById('episodeListS4');
   if(!list) return;
   var li = document.createElement('li');
   var b = document.createElement('button');
@@ -1977,8 +1978,8 @@ function buildSpecialList(){
   b.addEventListener('click', function(){ playSpecial(true); });
   li.appendChild(b);
   attachSwipeQueue(li, b, function(){ return queueItemFor(SPECIAL, 'special', 0); },
-                   'the Season 4 special');
-  list.appendChild(li);
+                   'the Season 4 mini movie');
+  list.insertBefore(li, list.firstChild);
 }
 buildSpecialList();
 </script></body>
